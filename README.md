@@ -1,59 +1,109 @@
 # Job Searching Portal
 
-A Java + MySQL based Job Searching Portal that automates
-job searching, job posting, applications, resume management,
-and application status tracking.
+A console-based Job Searching Portal built with Java and MySQL.
+The system provides complete automation for job searching, job
+posting, job applications, resume management, and application
+status tracking.
 
-## Features
+The application follows a role-based architecture with three
+types of users: Applicant, Company, and Admin. JDBC is used to
+connect the Java application with the MySQL database, while DAO
+and Service layers are used to separate database operations
+from application logic.
 
-### Applicant
-- Register and login
-- Search jobs by designation, location and salary
-- Apply for jobs
-- Upload resume
-- View applications
-- Track application status
-- Update profile
+## 🚀 Features
 
-### Company
-- Register and login
-- Post jobs
-- View posted jobs
-- View applicants
-- Update application status
+- Role-Based Access Control:
+  - Applicant
+  - Company
+  - Admin
 
-### Admin
-- Login
-- View all users
-- View all jobs
-- View all applications
-- View companies
-- View applicants
+- Applicant Module:
+  - Applicant registration and login
+  - Search jobs based on designation, location, and minimum salary
+  - Apply for available jobs
+  - Prevent duplicate applications
+  - Upload resume details
+  - View submitted applications
+  - Track application status
+  - Update profile
 
-## Technologies
+- Company Module:
+  - Company registration and login
+  - Post job advertisements
+  - View jobs posted by the company
+  - View applicants who applied for company jobs
+  - View applicant name and email
+  - Update application status
+  - Manage job advertisements
 
-- Java
-- JDBC
-- MySQL
-- OOP
-- SQL
-- CLI
+- Admin Module:
+  - Admin login
+  - View all registered users
+  - View all jobs
+  - View all applications
+  - View registered companies
+  - View registered applicants
 
-## Database
+- Application Tracking:
+  - Applied
+  - Shortlisted
+  - Selected
+  - Rejected
 
-Database name:
+- Resume Management:
+  - Store applicant education
+  - Store applicant skills
+  - Store applicant experience
+  - Store applicant projects
 
-job_searching_portal
+- Database Integration:
+  - MySQL relational database
+  - JDBC connectivity
+  - PreparedStatement for database operations
+  - DAO-based database access
 
-## How to Run
+## 🛠️ Technology Stack
 
-1. Create the MySQL database.
-2. Create the required tables.
-3. Configure DBConnection.java.
-4. Add the MySQL JDBC driver.
-5. Run Main.java.
+- Language: Java
+- Database: MySQL
+- Connectivity: JDBC (Java Database Connectivity)
+- Architecture: DAO + Service Layer
+- Programming Concepts:
+  - Object-Oriented Programming
+  - Encapsulation
+  - Classes and Objects
+  - Exception Handling
+  - Collections
+- Interface: Console / Command Line
+- Database Tool: MySQL Workbench
+- IDE: Eclipse / IntelliJ IDEA / VS Code
 
-## Default Admin
+## 🏗️ System Architecture
 
-Email: admin@gmail.com
-Password: admin123
+The project follows a layered architecture:
+
+```text
+User Interface
+      │
+      ▼
+   Main.java
+      │
+      ▼
+ Service Layer
+      │
+      ├── ApplicantService
+      ├── CompanyService
+      └── AdminService
+      │
+      ▼
+ DAO Layer
+      │
+      ├── UserDAO
+      ├── JobDAO
+      ├── ApplicationDAO
+      ├── ResumeDAO
+      └── AdminDAO
+      │
+      ▼
+ MySQL Database
